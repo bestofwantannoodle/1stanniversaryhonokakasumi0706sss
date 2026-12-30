@@ -96,18 +96,16 @@ Albireo
     </details>
 </section>
 
-<button onclick="showReason()">
+<button onclick="showReason(); document.getElementById('reasonCard').hidden = false;">
     ほのかちゃんの好きなところ
 </button>
 
-<div class="card">
+<div class="card" id="reasonCard" hidden>
 
 <div class="number" id="number">
 </div>
 
-<div id="reason">
-？
-</div>
+<div id="reason"></div>
 
 </div>
 
