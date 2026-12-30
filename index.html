@@ -16,6 +16,23 @@
 
 <link rel="stylesheet" href="style.css">
 
+<style>
+/* Date Roulette */
+#date-roulette{box-sizing:border-box;margin:35px 0 0;padding:24px 18px;border:1px solid rgba(191,232,255,.4);border-radius:25px;background:rgba(180,220,255,.09);box-shadow:0 0 25px rgba(100,180,255,.2);color:#eef6ff;text-align:center}
+#date-roulette h2{margin:0 0 8px;color:#bfe8ff;font-size:22px;}
+#date-roulette p{margin:8px 0 18px;color:#c5ddff;font-size:14px;}
+#date-roulette label{display:block;text-align:left;font-size:13px;color:#bfe8ff;margin-bottom:8px;}
+#date-category{box-sizing:border-box;width:100%;padding:13px;border:1px solid rgba(191,232,255,.42);border-radius:12px;background:#172744;color:#eef6ff;font:inherit;}
+#date-roulette button{width:100%;margin-top:16px;padding:14px 16px;font-size:16px;}
+#date-roulette button:disabled{opacity:.65;cursor:wait;transform:none;}
+#date-result{min-height:100px;display:grid;place-content:center;gap:8px;border:1px solid rgba(191,232,255,.30);border-radius:16px;padding:18px 12px;margin-top:16px;background:rgba(7,11,24,.42);overflow-wrap:anywhere;}
+#date-name{font-weight:bold;font-size:20px;color:#f3f7ff;line-height:1.5;}
+#date-course{font-size:14px;line-height:1.8;color:#d7e9ff;}
+#date-result.spinning{animation:date-glow .22s alternate infinite;}
+@keyframes date-glow{from{box-shadow:0 0 5px rgba(142,216,255,.1)}to{box-shadow:0 0 24px rgba(142,216,255,.5)}}
+@media(prefers-reduced-motion:reduce){#date-result.spinning{animation:none}}
+</style>
+
 </head>
 
     
@@ -108,6 +125,24 @@ Albireo
 <div id="reason"></div>
 
 </div>
+
+<section id="date-roulette" aria-labelledby="date-title">
+    <h2 id="date-title">Date Roulette</h2>
+    <p>次はどんなデートにしようか？</p>
+    <label for="date-category">カテゴリー</label>
+    <select id="date-category">
+        <option value="all">完全ランダム</option>
+        <option value="home">おうちデート</option>
+        <option value="outing">お出かけデート</option>
+        <option value="trip">日帰り旅行</option>
+        <option value="budget">お金をかけないデート</option>
+    </select>
+    <div id="date-result" aria-live="polite" aria-atomic="true">
+        <div id="date-name">ルーレットを回してね</div>
+        <div id="date-course" hidden></div>
+    </div>
+    <button id="date-spin" type="button">ルーレットを回す ✨</button>
+</section>
 
 <div class="future-card">
 
@@ -256,6 +291,271 @@ Albireo
 </div>
 
 <div id="popup" class="popup"></div>
+
+<script>
+// Date Roulette: カテゴリー, デート名, コース, 対応するチェックリスト項目（任意）
+(() => {
+    const plans = [
+    [
+        "home",
+        "おうち映画館",
+        "お互いに観たい映画を1本ずつ選ぶ → おやつを用意 → 感想会",
+        "一緒に映画見る"
+    ],
+    [
+        "home",
+        "おうちビストロ",
+        "一緒に献立を考える → 買い出し → 料理 → 食レポ",
+        "一緒に料理をする"
+    ],
+    [
+        "home",
+        "餃子パーティー",
+        "食べられる材料を選ぶ → 2人で包む → 焼いて食べ比べ",
+        "餃子を一緒に作る！"
+    ],
+    [
+        "home",
+        "ゲーム大会",
+        "好きなゲームを3つ選ぶ → 交代で遊ぶ → 勝った人が次のゲームを選ぶ",
+        "スマブラ、マリオカート、トモコレ"
+    ],
+    [
+        "home",
+        "おうち喫茶店",
+        "飲み物と好きなおやつを用意 → 音楽を流す → ゆっくりおしゃべり"
+    ],
+    [
+        "home",
+        "100の質問ナイト",
+        "交互に質問を出す → 意外な答えをメモ → 最後に好きなところを伝える"
+    ],
+    [
+        "home",
+        "未来のお部屋会議",
+        "家具やインテリアを見比べる → 理想の部屋を描く → 欲しいものリストを作る",
+        "一緒に家具選びたい"
+    ],
+    [
+        "home",
+        "思い出アルバム作り",
+        "写真を見返す → お気に入りを選ぶ → ひとこと日記を書く"
+    ],
+    [
+        "home",
+        "おうち謎解き",
+        "お互いに3問ずつ出題 → ヒントを出し合う → 答え合わせ"
+    ],
+    [
+        "home",
+        "だらだら休日",
+        "ゆっくり起きる → お昼を食べる → 映画やお昼寝でのんびり",
+        "だらだらおうちデートをする"
+    ],
+    [
+        "outing",
+        "水族館と夜景",
+        "水族館で好きな生き物を探す → お茶 → 夜景を見ながら散歩",
+        "水族館デートをもう一回する"
+    ],
+    [
+        "outing",
+        "プラネタリウムデート",
+        "星空を眺める → カフェで休憩 → アルビレオの話をする"
+    ],
+    [
+        "outing",
+        "陶芸・ものづくり",
+        "体験工房でお揃いの作品を作る → カフェ → 完成を楽しみに待つ",
+        "物作りとか体験デート"
+    ],
+    [
+        "outing",
+        "本屋とカフェ",
+        "お互いに似合う本を選ぶ → カフェで読む → 選んだ理由を話す"
+    ],
+    [
+        "outing",
+        "ダーツデート",
+        "ダーツで対戦 → ごはん → 勝った方の行きたい場所へ",
+        "ダーツバーに行く"
+    ],
+    [
+        "outing",
+        "美術館めぐり",
+        "気になる展示を見る → お互いの好きな作品を選ぶ → カフェ"
+    ],
+    [
+        "outing",
+        "古着・雑貨探し",
+        "街の古着屋や雑貨屋を回る → お互いに似合うものを選ぶ → 休憩"
+    ],
+    [
+        "outing",
+        "謎解き街歩き",
+        "街の謎解きに挑戦 → 途中で休憩 → ゴールで記念写真",
+        "謎解きデート"
+    ],
+    [
+        "outing",
+        "お揃い探しデート",
+        "お店を巡る → 2人で使えそうなものを探す → 好きな色を選ぶ"
+    ],
+    [
+        "outing",
+        "ボウリングとごはん",
+        "ボウリングで勝負 → ごはん → 近くをお散歩"
+    ],
+    [
+        "trip",
+        "海の見える街へ",
+        "電車で海辺の街へ → 浜辺を散歩 → 夕方までカフェでのんびり"
+    ],
+    [
+        "trip",
+        "江の島の思い出巡り",
+        "初デートの思い出を辿る → 海を眺める → 新しい思い出を作る",
+        "また夏に江の島デートしたい"
+    ],
+    [
+        "trip",
+        "温泉でのんびり",
+        "日帰り温泉を探す → 周辺を散策 → 温泉でリラックス"
+    ],
+    [
+        "trip",
+        "自然の中をお散歩",
+        "緑の多い公園や渓谷へ → お昼休憩 → 景色を写真に残す"
+    ],
+    [
+        "trip",
+        "港町の休日",
+        "港の近くを散策 → 街のお店を巡る → 海辺で休憩"
+    ],
+    [
+        "trip",
+        "知らない駅で降りる旅",
+        "行き先の路線を選ぶ → 知らない駅で下車 → 近くを探検",
+        "てっきとうな駅で降りて、楽しめるかってデートしてみたい"
+    ],
+    [
+        "trip",
+        "レトロな街並み巡り",
+        "昔ながらの街を歩く → 雑貨屋を覗く → お茶して帰る"
+    ],
+    [
+        "trip",
+        "星が見える場所へ",
+        "自然の多い場所を選ぶ → 日中は散策 → 天気が良ければ星空を見る",
+        "また一緒に星空が見たい"
+    ],
+    [
+        "trip",
+        "季節のお花を見に行く",
+        "見頃の花を探す → 写真を撮る → 近くでお茶"
+    ],
+    [
+        "trip",
+        "船に乗る日",
+        "観光船や水上バスに乗る → 景色を楽しむ → 帰りにカフェ",
+        "一緒に船に乗る"
+    ],
+    [
+        "budget",
+        "ピクニック",
+        "家から飲み物や食べ物を持って行く → 公園でのんびり → 散歩",
+        "ピクニックをする"
+    ],
+    [
+        "budget",
+        "サイコロウォーク",
+        "交差点でサイコロを振る → 出た方向へ歩く → 面白い場所を見つける",
+        "サイコロウォーク"
+    ],
+    [
+        "budget",
+        "図書館デート",
+        "お互いにおすすめの本を探す → 静かに読む → 感想を話す"
+    ],
+    [
+        "budget",
+        "写真しりとり散歩",
+        "街を歩きながら写真でしりとり → お気に入りの一枚を選ぶ"
+    ],
+    [
+        "budget",
+        "夜景を見ながらお散歩",
+        "夜景が見える場所へ → 手を繋いで歩く → 温かい飲み物で休憩"
+    ],
+    [
+        "budget",
+        "スマホをしまう休日",
+        "待ち合わせ → スマホをなるべく使わず散歩 → たくさんおしゃべり",
+        "ネットを使わないデート"
+    ],
+    [
+        "budget",
+        "公園でバドミントン",
+        "家にある道具を持って公園へ → 軽く遊ぶ → ベンチで休憩"
+    ],
+    [
+        "budget",
+        "無料展示めぐり",
+        "無料の展示やギャラリーを探す → 気になる作品を鑑賞 → 散歩"
+    ],
+    [
+        "budget",
+        "お互いの好きな曲交換会",
+        "イヤホンやスピーカーで好きな曲を聴く → 選んだ理由を話す"
+    ],
+    [
+        "budget",
+        "初めての道を歩く",
+        "いつもと違う道へ → 面白い景色を探す → 次に行きたい場所を見つける"
+    ]
+];
+    const category = document.getElementById('date-category');
+    const result = document.getElementById('date-result');
+    const name = document.getElementById('date-name');
+    const course = document.getElementById('date-course');
+    const spin = document.getElementById('date-spin');
+    let previous = null;
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    spin.addEventListener('click', () => {
+        const completed = new Set(Array.from(document.querySelectorAll('.future-card input[type="checkbox"]:checked'), box => box.closest('label').textContent.trim()));
+        const candidates = plans.filter(plan => (category.value === 'all' || plan[0] === category.value) && (!plan[3] || !completed.has(plan[3])));
+        if (!candidates.length) {
+            name.textContent = 'このカテゴリーに候補がありません';
+            course.hidden = true;
+            return;
+        }
+        const options = candidates.filter(plan => plan !== previous);
+        const selected = pick(options.length ? options : candidates);
+        const finish = () => {
+            previous = selected;
+            name.textContent = selected[1];
+            course.textContent = selected[2];
+            course.hidden = false;
+            result.classList.remove('spinning');
+            result.setAttribute('aria-busy','false');
+            spin.disabled = false;
+            category.disabled = false;
+            spin.textContent = 'もう一度回す ✨';
+        };
+        course.hidden = true;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+        spin.disabled = true;
+        category.disabled = true;
+        result.setAttribute('aria-busy','true');
+        result.classList.add('spinning');
+        let ticks = 0;
+        const timer = setInterval(() => {
+            name.textContent = pick(candidates)[1];
+            if (++ticks >= 12) { clearInterval(timer); finish(); }
+        }, 85);
+    });
+})();
+</script>
 
 <script src="script.js"></script>
 
