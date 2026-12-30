@@ -28,6 +28,10 @@
 #date-result{min-height:100px;display:grid;place-content:center;gap:8px;border:1px solid rgba(191,232,255,.30);border-radius:16px;padding:18px 12px;margin-top:16px;background:rgba(7,11,24,.42);overflow-wrap:anywhere;}
 #date-name{font-weight:bold;font-size:20px;color:#f3f7ff;line-height:1.5;}
 #date-course{font-size:14px;line-height:1.8;color:#d7e9ff;}
+#date-spots{border-top:1px solid rgba(191,232,255,.23);padding-top:12px;margin-top:6px;color:#d7e9ff;font-size:13px;line-height:1.7;}
+#date-spots strong{display:block;color:#bfe8ff;margin-bottom:8px;}
+#date-spots a{display:block;width:fit-content;max-width:100%;margin:6px auto;color:#bfe8ff;background:rgba(130,190,255,.12);border:1px solid rgba(191,232,255,.3);border-radius:10px;padding:5px 12px;text-decoration:underline;text-underline-offset:3px;}
+#date-spots small{display:block;margin-top:7px;color:#c5ddff;font-size:12px;}
 #date-result.spinning{animation:date-glow .22s alternate infinite;}
 @keyframes date-glow{from{box-shadow:0 0 5px rgba(142,216,255,.1)}to{box-shadow:0 0 24px rgba(142,216,255,.5)}}
 @media(prefers-reduced-motion:reduce){#date-result.spinning{animation:none}}
@@ -140,6 +144,7 @@ Albireo
     <div id="date-result" aria-live="polite" aria-atomic="true">
         <div id="date-name">ルーレットを回してね</div>
         <div id="date-course" hidden></div>
+        <div id="date-spots" hidden></div>
     </div>
     <button id="date-spin" type="button">ルーレットを回す ✨</button>
 </section>
@@ -519,6 +524,212 @@ Albireo
     const name = document.getElementById('date-name');
     const course = document.getElementById('date-course');
     const spin = document.getElementById('date-spin');
+    const spots = document.getElementById('date-spots');
+    const recommendations = {
+    "おうち映画館": [
+        "自宅・宿泊先のテレビ前",
+        "クッションと食べられるおやつを用意。"
+    ],
+    "おうちビストロ": [
+        "自宅・キッチン付きの宿",
+        "2人でアレルギーに配慮した献立を考えよう。"
+    ],
+    "餃子パーティー": [
+        "自宅・キッチン付きの宿",
+        "米粉の皮など、食べられる材料を確認してから準備。"
+    ],
+    "ゲーム大会": [
+        "自宅・宿泊先のリビング",
+        "ゲーム機とコントローラーを持ち寄ろう。"
+    ],
+    "おうち喫茶店": [
+        "自宅・宿泊先のテーブル",
+        "お気に入りのカップと飲み物を準備。"
+    ],
+    "100の質問ナイト": [
+        "自宅・宿泊先のソファ",
+        "質問を紙に書いて、交互に引くのも楽しそう。"
+    ],
+    "未来のお部屋会議": [
+        "自宅・宿泊先",
+        "家具の写真や間取りを見ながら相談。"
+    ],
+    "思い出アルバム作り": [
+        "自宅・宿泊先",
+        "スマホの写真とノートを用意。"
+    ],
+    "おうち謎解き": [
+        "自宅・宿泊先",
+        "紙とペン、謎解きキットなど。"
+    ],
+    "だらだら休日": [
+        "自宅・宿泊先",
+        "予定を詰めず、2人のペースで。"
+    ],
+    "水族館と夜景": [
+        "すみだ水族館",
+        "東京スカイツリー",
+        "押上で水族館と夜景を一度に。"
+    ],
+    "プラネタリウムデート": [
+        "コニカミノルタプラネタリアTOKYO",
+        "有楽町で星空を楽しんだあと銀座を散歩。"
+    ],
+    "陶芸・ものづくり": [
+        "浅草 dakota工房",
+        "お揃いの器を作ったら浅草を散歩。体験は予約を確認。"
+    ],
+    "本屋とカフェ": [
+        "代官山 蔦屋書店",
+        "本を選んで、周辺のカフェで休憩。"
+    ],
+    "ダーツデート": [
+        "ダイニングダーツバーBee 池袋店",
+        "池袋でダーツをしてからごはん。"
+    ],
+    "美術館めぐり": [
+        "東京都現代美術館",
+        "清澄白河のカフェも一緒に楽しめる。"
+    ],
+    "古着・雑貨探し": [
+        "下北沢一番街商店街",
+        "古着屋と雑貨屋を気ままに探そう。"
+    ],
+    "謎解き街歩き": [
+        "東京ミステリーサーカス",
+        "新宿で謎解きイベントを探そう。屋内の公演も候補に。"
+    ],
+    "お揃い探しデート": [
+        "銀座通り",
+        "吉祥寺駅",
+        "ペアの小物や雑貨を探しに。"
+    ],
+    "ボウリングとごはん": [
+        "東京ドームボウリングセンター",
+        "遊んだあとは東京ドームシティを散策。"
+    ],
+    "海の見える街へ": [
+        "片瀬海岸",
+        "海辺を散歩して、好きなカフェへ。"
+    ],
+    "江の島の思い出巡り": [
+        "江の島弁財天仲見世通り",
+        "江の島シーキャンドル",
+        "初デートの思い出をもう一度。"
+    ],
+    "温泉でのんびり": [
+        "箱根湯寮",
+        "貸切風呂を選ぶのもいいね。予約や料金を確認。"
+    ],
+    "自然の中をお散歩": [
+        "国営武蔵丘陵森林公園",
+        "ゆっくり歩いて、緑の中で休憩。"
+    ],
+    "港町の休日": [
+        "横浜赤レンガ倉庫",
+        "山下公園",
+        "港を眺めながらお店や公園を巡る。"
+    ],
+    "知らない駅で降りる旅": [
+        "川越駅",
+        "下北沢駅",
+        "例としてこの2駅。知らない駅なら東上線や小田急線で自由に選んでも。"
+    ],
+    "レトロな街並み巡り": [
+        "川越 一番街商店街",
+        "蔵造りの街並みを散策。"
+    ],
+    "星が見える場所へ": [
+        "美の山公園",
+        "秩父方面。夜は照明がなく、車で行ける日など帰りの交通手段を確保してね。"
+    ],
+    "季節のお花を見に行く": [
+        "羊山公園",
+        "国営武蔵丘陵森林公園",
+        "春の芝桜や季節の花。開花状況を確認。"
+    ],
+    "船に乗る日": [
+        "横浜シーバス 横浜駅東口のりば",
+        "運航日・時刻を確認して横浜の海を楽しもう。"
+    ],
+    "ピクニック": [
+        "所沢航空記念公園",
+        "井の頭恩賜公園",
+        "シートと飲み物を持ってのんびり。"
+    ],
+    "サイコロウォーク": [
+        "吉祥寺駅北口",
+        "谷中銀座商店街",
+        "歩行者の安全を優先して、行き先をサイコロで決めよう。"
+    ],
+    "図書館デート": [
+        "東京都立中央図書館",
+        "広尾で読書をして、有栖川宮記念公園を散歩。"
+    ],
+    "写真しりとり散歩": [
+        "谷中銀座商店街",
+        "猫や街並みなど、面白いものを見つけよう。"
+    ],
+    "夜景を見ながらお散歩": [
+        "東京都庁展望室",
+        "山下公園",
+        "展望室は開室日を確認。港の散歩もおすすめ。"
+    ],
+    "スマホをしまう休日": [
+        "井の頭恩賜公園",
+        "連絡や帰りの地図は必要に応じて使おう。"
+    ],
+    "公園でバドミントン": [
+        "所沢航空記念公園",
+        "遊べる場所のルールを確認して、周囲に気をつけて。"
+    ],
+    "無料展示めぐり": [
+        "ギンザ・グラフィック・ギャラリー",
+        "開催中の展示や休館日を確認。"
+    ],
+    "お互いの好きな曲交換会": [
+        "自宅・静かな公園のベンチ",
+        "イヤホンで好きな曲を交互に紹介。"
+    ],
+    "初めての道を歩く": [
+        "中目黒 目黒川",
+        "谷中銀座商店街",
+        "いつも通らない道を選んで散歩。"
+    ]
+};
+    const homeNames = new Set(["おうち映画館","おうちビストロ","餃子パーティー","ゲーム大会","おうち喫茶店","100の質問ナイト","未来のお部屋会議","思い出アルバム作り","おうち謎解き","だらだら休日","お互いの好きな曲交換会"]);
+    function renderSpots(plan) {
+        spots.replaceChildren();
+        const entry = recommendations[plan[1]];
+        if (!entry) { spots.hidden = true; return; }
+        const heading = document.createElement('strong');
+        heading.textContent = '📍 おすすめの場所';
+        spots.append(heading);
+        const places = entry.slice(0,-1);
+        for (const place of places) {
+            if (homeNames.has(plan[1])) {
+                const label = document.createElement('div');
+                label.textContent = place;
+                spots.append(label);
+            } else {
+                const link = document.createElement('a');
+                link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = place + ' ↗';
+                spots.append(link);
+            }
+        }
+        const note = document.createElement('small');
+        note.textContent = entry[entry.length-1];
+        spots.append(note);
+        if (!homeNames.has(plan[1])) {
+            const tip = document.createElement('small');
+            tip.textContent = 'お出かけ前に営業時間・料金・予約などを確認してね。';
+            spots.append(tip);
+        }
+        spots.hidden = false;
+    }
     let previous = null;
     const pick = list => list[Math.floor(Math.random() * list.length)];
     spin.addEventListener('click', () => {
@@ -527,6 +738,7 @@ Albireo
         if (!candidates.length) {
             name.textContent = 'このカテゴリーに候補がありません';
             course.hidden = true;
+            spots.hidden = true;
             return;
         }
         const options = candidates.filter(plan => plan !== previous);
@@ -536,6 +748,7 @@ Albireo
             name.textContent = selected[1];
             course.textContent = selected[2];
             course.hidden = false;
+            renderSpots(selected);
             result.classList.remove('spinning');
             result.setAttribute('aria-busy','false');
             spin.disabled = false;
@@ -543,6 +756,7 @@ Albireo
             spin.textContent = 'もう一度回す ✨';
         };
         course.hidden = true;
+            spots.hidden = true;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
         spin.disabled = true;
         category.disabled = true;
