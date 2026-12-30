@@ -7,7 +7,7 @@
 
 
 
-<title></title>
+<title>Albireo</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,16 @@
 #date-result.spinning{animation:date-glow .22s alternate infinite;}
 @keyframes date-glow{from{box-shadow:0 0 5px rgba(142,216,255,.1)}to{box-shadow:0 0 24px rgba(142,216,255,.5)}}
 @media(prefers-reduced-motion:reduce){#date-result.spinning{animation:none}}
+/* Shared memories */
+#albireo-heading{font-size:clamp(25px,6vw,36px);letter-spacing:.08em;color:#e5f4ff;margin:0 0 26px;text-shadow:0 0 18px rgba(142,216,255,.38)}
+#memory-log{box-sizing:border-box;margin:36px 0 0;padding:24px 18px;border:1px solid rgba(191,232,255,.35);border-radius:22px;background:rgba(180,220,255,.07);text-align:left;color:#eef6ff}
+#memory-log h2{margin:0 0 20px;font-size:21px;text-align:center;color:#bfe8ff}
+#memory-log ol{list-style:none;margin:0;padding:0 0 0 12px;border-left:1px solid rgba(191,232,255,.35)}
+#memory-log li{position:relative;padding:0 0 18px 14px;line-height:1.6;overflow-wrap:anywhere}
+#memory-log li:last-child{padding-bottom:0}
+#memory-log li::before{content:"";position:absolute;top:.6em;left:-17px;width:9px;height:9px;border-radius:50%;background:#bfe8ff;box-shadow:0 0 10px #8fd3ff}
+#memory-log time{display:block;color:#b9d5f5;font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#memory-log strong{display:block;color:#eef6ff;font-size:16px;font-weight:700}
 </style>
 
 </head>
@@ -84,11 +94,7 @@ Albireo
  
 <div class="container">
 
-<h1></h1>
-
-<p class="subtitle">
-2026.07.06 Happy 1st Anniversary
-</p>
+<h1 id="albireo-heading">Albireo</h1>
 
 <section aria-labelledby="letters-title" style="margin:0 0 30px;padding:22px 18px;border:1px solid rgba(191,232,255,.4);border-radius:22px;background:rgba(180,220,255,.09);box-shadow:0 0 20px rgba(100,180,255,.15);color:#eef6ff;">
     <h2 id="letters-title" style="margin:0 0 15px;color:#bfe8ff;font-size:21px;">Letters to Honoka</h2>
@@ -292,6 +298,14 @@ Albireo
 </p>
 
 </div>
+
+<section id="memory-log" aria-labelledby="memory-title">
+    <h2 id="memory-title">2人の記録</h2>
+    <ol>
+        <li><time datetime="2026-07-06">2026.07.06</time><strong>1年記念日</strong></li>
+        <li><time datetime="2025-07-06">2025.07.06</time><strong>付き合った日</strong></li>
+    </ol>
+</section>
 
 </div>
 
