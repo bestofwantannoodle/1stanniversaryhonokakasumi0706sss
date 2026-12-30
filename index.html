@@ -67,6 +67,44 @@
 #fortune-extra{margin:15px 0 0;color:#ffe29b;font-size:13px;line-height:1.7}
 #fortune-disclaimer{margin:13px 0 0;color:#b8cce6;font-size:11px}
 @media(prefers-reduced-motion:no-preference){#fortune-result.reveal-fortune{animation:fortune-appear .4s ease-out}@keyframes fortune-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Reconnect — 仲直りモード */
+#reconnect{box-sizing:border-box;margin:30px 0 0;padding:23px 18px;border:1px solid rgba(191,232,255,.4);border-radius:25px;background:rgba(180,220,255,.09);box-shadow:0 0 24px rgba(100,180,255,.16);color:#eef6ff;overflow-wrap:anywhere;text-align:center}
+#reconnect [hidden]{display:none!important}
+#reconnect h2{margin:0 0 8px;font-size:22px;color:#bfe8ff}
+#reconnect h3{margin:0 0 16px;color:#eef6ff;font-size:19px;line-height:1.5}
+#reconnect p{font-size:14px;color:#d7e9ff;line-height:1.8;margin:8px 0 14px}
+#reconnect button{font-size:14px;width:100%;padding:12px 14px;margin:0;box-sizing:border-box;min-height:44px;white-space:normal}
+#reconnect button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+#reconnect .rc-secondary{background:#172744;border:1px solid rgba(191,232,255,.4);box-shadow:none;color:#d7e9ff}
+#reconnect .rc-panel{padding:20px 13px;margin-top:15px;border:1px solid rgba(191,232,255,.25);border-radius:16px;background:rgba(7,11,24,.42);text-align:left}
+#reconnect .rc-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#reconnect .rc-row button{flex:1 1 85px;width:auto}
+#reconnect .rc-progress{height:6px;border-radius:6px;background:rgba(191,232,255,.13);overflow:hidden;margin:10px 0 18px}
+#rc-progress-fill{height:100%;width:20%;border-radius:6px;background:linear-gradient(90deg,#ffd88f,#83c9ff);transition:width .25s}
+#rc-step-label,#rc-turn{font-size:13px;color:#bfe8ff;font-weight:bold}
+#reconnect label{display:block;font-size:13px;color:#bfe8ff;margin:12px 0 6px}
+#reconnect select,#reconnect textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(191,232,255,.4);border-radius:12px;background:#172744;color:#eef6ff;font:inherit;font-size:16px;line-height:1.5}
+#reconnect textarea{resize:vertical;min-height:100px}
+#reconnect .rc-note{font-size:12px;color:#b8cce6}
+#rc-clock{text-align:center;font-size:44px;color:#e5f4ff;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.6;letter-spacing:.04em}
+#rc-question{font-size:20px;line-height:1.65;font-weight:bold;color:#eef6ff;padding:14px 0;min-height:70px}
+#reconnect .rc-check{display:block;text-align:left;background:#172744;border:1px solid rgba(191,232,255,.25);box-shadow:none;border-radius:12px;color:#e0edff;padding:12px;margin:8px 0}
+#reconnect .rc-check::before{content:"○ ";color:#bfe8ff}
+#reconnect .rc-check[aria-pressed="true"]{border-color:#8fd3ff;background:rgba(120,190,250,.22)}
+#reconnect .rc-check[aria-pressed="true"]::before{content:"✓ ";color:#ffd88f}
+#reconnect details{margin-top:18px;text-align:left;border:1px solid rgba(191,232,255,.3);border-radius:14px;padding:12px;background:rgba(7,11,24,.25)}
+#reconnect summary{cursor:pointer;font-weight:bold;color:#bfe8ff;font-size:14px}
+#rc-agreements{list-style:none;padding:0;margin:10px 0 0}
+#rc-agreements li{border-top:1px solid rgba(191,232,255,.2);padding:12px 0}
+#rc-agreements time{color:#b8cce6;font-size:11px;display:block}
+#rc-agreements p{white-space:pre-wrap;color:#eef6ff;overflow-wrap:anywhere}
+#rc-agreements button{width:auto;min-height:34px;font-size:12px;padding:6px 12px}
+#rc-complete{text-align:center;padding:24px 4px}
+#rc-stars{height:90px;position:relative;margin:5px auto;width:min(220px,100%);overflow:hidden}
+#rc-stars span{display:block;position:absolute;left:50%;top:33px;width:18px;height:18px;border-radius:50%;background:currentColor;box-shadow:0 0 20px 7px currentColor;transform:translateX(-21px);color:#ffda7d}
+#rc-stars span+span{width:14px;height:14px;top:42px;transform:translateX(11px);color:#8fd3ff}
+@media(prefers-reduced-motion:no-preference){#rc-complete:not([hidden]) #rc-stars span{animation:rc-meet-gold 1.8s ease-out both}#rc-complete:not([hidden]) #rc-stars span+span{animation:rc-meet-blue 1.8s ease-out both}@keyframes rc-meet-gold{from{transform:translateX(-80px);opacity:.4}to{transform:translateX(-21px);opacity:1}}@keyframes rc-meet-blue{from{transform:translateX(65px);opacity:.4}to{transform:translateX(11px);opacity:1}}}
 </style>
 
 </head>
@@ -207,6 +245,63 @@ Albireo
         <div id="date-spots" hidden></div>
     </div>
     <button id="date-spin" type="button">ルーレットを回す ✨</button>
+</section>
+
+<section id="reconnect" aria-labelledby="rc-title">
+  <h2 id="rc-title">仲直りモード</h2>
+  <p>2人は敵同士じゃない。問題に対して、2人で向き合おう。</p>
+  <button id="rc-open" type="button" aria-expanded="false" aria-controls="rc-flow">話し合いを始める</button>
+  <div id="rc-flow" hidden>
+    <div class="rc-panel" id="rc-body">
+      <div id="rc-step-label" aria-live="polite"></div>
+      <div class="rc-progress" aria-hidden="true"><div id="rc-progress-fill"></div></div>
+      <div data-rc-step="0">
+        <h3>今、どんな気持ち？</h3>
+        <label for="rc-mood-k">かすみ</label><select id="rc-mood-k"><option value="0">選んでね</option><option value="1">怒っている</option><option value="2">悲しい</option><option value="3">寂しい</option><option value="4">不安</option><option value="5">自分でもよくわからない</option><option value="6">落ち着いている</option><option value="7">疲れている</option><option value="8">話を聞いてもらえていない気がする</option></select>
+        <label for="rc-mood-h">ほのかちゃん</label><select id="rc-mood-h"><option value="0">選んでね</option><option value="1">怒っている</option><option value="2">悲しい</option><option value="3">寂しい</option><option value="4">不安</option><option value="5">自分でもよくわからない</option><option value="6">落ち着いている</option><option value="7">疲れている</option><option value="8">話を聞いてもらえていない気がする</option></select>
+        <p id="rc-mood-tip" aria-live="polite">言葉にしにくかったら、無理に選ばなくても大丈夫。</p>
+      </div>
+      <div data-rc-step="1" hidden>
+        <h3>少し休憩する？</h3>
+        <p>休憩を取るなら、いつ頃話し合いを再開するか2人で決めよう。</p>
+        <div id="rc-clock" role="timer">00:00</div>
+        <div class="rc-row"><button class="rc-secondary" type="button" data-rc-min="5">5分</button><button class="rc-secondary" type="button" data-rc-min="15">15分</button><button class="rc-secondary" type="button" data-rc-min="30">30分</button></div>
+        <div class="rc-row"><button id="rc-extend" class="rc-secondary" type="button">＋5分</button><button id="rc-stop" class="rc-secondary" type="button">タイマー停止</button></div>
+        <p id="rc-timer-note" aria-live="polite">休憩なしで次に進んでも大丈夫。</p>
+      </div>
+      <div data-rc-step="2" hidden>
+        <h3>交互に話してみよう</h3>
+        <p>話す人の言葉を遮らず、相手の気持ちを聞こう。答えたくない質問は飛ばしても大丈夫。</p>
+        <div id="rc-turn" aria-live="polite"></div><div id="rc-question"></div>
+        <div class="rc-row"><button id="rc-prev-question" class="rc-secondary" type="button">前の質問</button><button id="rc-next-question" type="button">次の人へ</button></div>
+      </div>
+      <div data-rc-step="3" hidden>
+        <h3>仲直りチェック</h3>
+        <p>2人で納得できたことをチェックしよう。まだなら休憩したり戻ったりしてね。</p>
+        <button type="button" class="rc-check" data-rc-check aria-pressed="false">お互いの話を最後まで聞き、理解が合っているか確認した</button>
+        <button type="button" class="rc-check" data-rc-check aria-pressed="false">お互いがどう感じたか確認した</button>
+        <button type="button" class="rc-check" data-rc-check aria-pressed="false">謝りたいことがあれば伝えた</button>
+        <button type="button" class="rc-check" data-rc-check aria-pressed="false">これからどうするか話し合った</button>
+      </div>
+      <div data-rc-step="4" hidden>
+        <h3>これからの2人へ</h3>
+        <p>決めたことがあれば、2人で読めるように残そう。</p>
+        <label for="rc-agreement">今回の取り決め（任意）</label>
+        <textarea id="rc-agreement" maxlength="1000" placeholder="例：一人になる時間が欲しいときは、そう伝える。"></textarea>
+        <button id="rc-save" type="button" class="rc-secondary">取り決めをこの端末に保存</button>
+        <p id="rc-save-status" class="rc-note" aria-live="polite">保存は任意。ほかの端末には同期されません。</p>
+        <p>2人とも、今は納得できている？</p>
+        <button id="rc-confirm-k" type="button" class="rc-check" data-rc-confirm aria-pressed="false">かすみ：納得した</button>
+        <button id="rc-confirm-h" type="button" class="rc-check" data-rc-confirm aria-pressed="false">ほのかちゃん：納得した</button>
+        <p class="rc-note">無理に仲直りを急がなくていいよ。</p>
+        <button id="rc-finish" type="button" disabled>仲直り完了 ✨</button>
+      </div>
+      <div class="rc-row" id="rc-navigation"><button id="rc-back" type="button" class="rc-secondary">戻る</button><button id="rc-next" type="button">次へ</button></div>
+      <button id="rc-pause" type="button" class="rc-secondary">いったん閉じる</button>
+    </div>
+    <div id="rc-complete" class="rc-panel" hidden aria-live="polite"><div id="rc-stars" aria-hidden="true"><span></span><span></span></div><h3>仲直り完了</h3><p>2れっさーぱんだ！がー！</p><p>話し合ってくれて、ありがとう。</p><button id="rc-restart" type="button" class="rc-secondary">最初に戻る</button></div>
+  </div>
+  <details id="rc-history"><summary>2人の取り決め</summary><p class="rc-note">このブラウザにだけ保存されます。共有端末では内容が読まれる可能性があります。</p><ul id="rc-agreements"></ul><p id="rc-empty" class="rc-note">まだ取り決めはありません。</p></details>
 </section>
 
 <div class="future-card">
@@ -1150,6 +1245,44 @@ Albireo
    button.textContent='今日の占い結果を見る ✨';
  });
  updateDay();setInterval(updateDay,10000);window.addEventListener('focus',updateDay);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDay()});
+})();
+</script>
+
+<script>
+// Reconnect — 仲直りモード（話し合いの内容は送信しない）
+(() => {
+  const $=id=>document.getElementById(id);
+  const root=$('reconnect'), flow=$('rc-flow'), body=$('rc-body'), open=$('rc-open'), next=$('rc-next'), back=$('rc-back');
+  const sections=Array.from(root.querySelectorAll('[data-rc-step]'));
+  const checks=Array.from(root.querySelectorAll('[data-rc-check]'));
+  const confirms=Array.from(root.querySelectorAll('[data-rc-confirm]'));
+  const q=['何が起きて、どんな気持ちになった？','なぜそのことが嫌だった、あるいは悲しかった？','疲れや余裕のなさは関係していた？','本当はどうしてほしかった？','相手が伝えたかったことを、自分の言葉で説明してみよう。合っているか相手に確認してね。','自分にできることや変えられそうなことはある？','次から2人でどうしたらよさそう？'];
+  const advice=['','怒っているときは、いったん距離を取っても大丈夫。','悲しかった理由を、責める形ではなく自分の気持ちとして伝えてみよう。','本当はどうしてほしかったのか、少し考えてみよう。','何が不安なのか、落ち着いて伝えてみよう。','今すぐ答えを出さなくても大丈夫。','落ち着いているなら、相手の話を聞く準備をしよう。','疲れているなら、無理に答えを出さなくても大丈夫。休憩して、2人が話せる時間を決めよう。','相手の話を一度自分の言葉で言い直して、理解が合っているか確認しよう。'];
+  let step=0,turn=0,deadline=0,timer=null,finished=false;
+  const names=['気持ちの整理','クールダウン','話し合い','仲直りチェック','取り決め'];
+  const pressed=btn=>btn.getAttribute('aria-pressed')==='true';
+  const setPressed=(btn,on)=>btn.setAttribute('aria-pressed',String(on));
+  function updateNav(){next.disabled=step===3&&!checks.every(pressed);$('rc-finish').disabled=!checks.every(pressed)||!confirms.every(pressed);}
+  function showStep(i){step=Math.max(0,Math.min(4,i));sections.forEach((s,j)=>s.hidden=j!==step);$('rc-step-label').textContent=(step+1)+' / 5  '+names[step];$('rc-progress-fill').style.width=((step+1)*20)+'%';back.hidden=step===0;next.hidden=step===4;next.textContent=step===2?'チェックへ':'次へ';updateNav();if(step===2)showQuestion();}
+  function showQuestion(){const no=Math.floor(turn/2);$('rc-turn').textContent=(turn%2===0?'かすみ':'ほのかちゃん')+'の番 ・ 質問 '+(no+1)+' / '+q.length;$('rc-question').textContent=q[no];$('rc-prev-question').disabled=turn===0;$('rc-next-question').textContent=turn===q.length*2-1?'チェックへ':'次の人へ';}
+  function mood(){const a=Number($('rc-mood-k').value),b=Number($('rc-mood-h').value);const tips=[...new Set([advice[a],advice[b]].filter(Boolean))];$('rc-mood-tip').textContent=tips.length?tips.join(' '):'言葉にしにくかったら、無理に選ばなくても大丈夫。';}
+  function toggleFlow(on){flow.hidden=!on;open.setAttribute('aria-expanded',String(on));open.textContent=on?'仲直りモードを閉じる':finished?'仲直りモードを開く':step>0||turn>0?'話し合いを再開する':'話し合いを始める';}
+  function stopTimer(message){if(timer)clearInterval(timer);timer=null;deadline=0;$('rc-clock').textContent='00:00';$('rc-extend').disabled=false;$('rc-stop').disabled=true;$('rc-timer-note').textContent=message;}
+  function tick(){const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('rc-clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(seconds===0){stopTimer('休憩時間が終わりました。2人が落ち着いてから再開しよう。延長しても大丈夫。');}}
+  function startTimer(minutes,extend=false){if(timer)clearInterval(timer);deadline=(extend&&deadline>Date.now()?deadline:Date.now())+minutes*60000;$('rc-stop').disabled=false;$('rc-timer-note').textContent='休憩中。お互いにゆっくり気持ちを整理しよう。';tick();timer=setInterval(tick,250);}
+  open.addEventListener('click',()=>toggleFlow(flow.hidden));$('rc-pause').addEventListener('click',()=>toggleFlow(false));$('rc-mood-k').addEventListener('change',mood);$('rc-mood-h').addEventListener('change',mood);
+  root.querySelectorAll('[data-rc-min]').forEach(btn=>btn.addEventListener('click',()=>startTimer(Number(btn.dataset.rcMin))));$('rc-extend').addEventListener('click',()=>startTimer(5,true));$('rc-stop').addEventListener('click',()=>stopTimer('タイマーを停止しました。2人のペースで進めよう。'));
+  back.addEventListener('click',()=>showStep(step-1));next.addEventListener('click',()=>{if(step===1&&deadline)stopTimer('休憩を終えました。');showStep(step+1);});
+  $('rc-prev-question').addEventListener('click',()=>{if(turn>0){turn--;showQuestion()}});$('rc-next-question').addEventListener('click',()=>{if(turn<q.length*2-1){turn++;showQuestion()}else showStep(3)});
+  [...checks,...confirms].forEach(btn=>btn.addEventListener('click',()=>{setPressed(btn,!pressed(btn));if(checks.includes(btn))confirms.forEach(c=>setPressed(c,false));updateNav()}));
+  const key='albireo-reconnect-agreements-v1';let agreements=[];let available=true;
+  try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))agreements=data.filter(x=>x&&typeof x.text==='string'&&typeof x.date==='string').slice(0,100)}catch{available=false}
+  function persist(value){try{localStorage.setItem(key,JSON.stringify(value));agreements=value;available=true;return true}catch{available=false;return false}}
+  function drawAgreements(){const list=$('rc-agreements');list.replaceChildren();$('rc-empty').hidden=agreements.length>0;agreements.forEach((item,index)=>{const li=document.createElement('li'),time=document.createElement('time'),p=document.createElement('p'),remove=document.createElement('button');time.textContent=item.date;p.textContent=item.text;remove.type='button';remove.className='rc-secondary';remove.textContent='削除';remove.addEventListener('click',()=>{if(remove.dataset.pending!=='yes'){remove.dataset.pending='yes';remove.textContent='本当に削除する';return}const copy=agreements.filter((_,i)=>i!==index);if(persist(copy))drawAgreements();else $('rc-save-status').textContent='削除できませんでした。'});li.append(time,p,remove);list.append(li)});}
+  $('rc-save').addEventListener('click',()=>{const input=$('rc-agreement');const value=input.value.trim();if(!value){$('rc-save-status').textContent='取り決めを入力してね。';return}if(agreements.length>=100){$('rc-save-status').textContent='保存上限です。不要な取り決めを削除してね。';return}const date=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(persist([{date,text:value},...agreements])){input.value='';$('rc-save-status').textContent='この端末に保存したよ。';drawAgreements();}else $('rc-save-status').textContent='保存できませんでした。ブラウザの設定を確認してね。';});
+  $('rc-finish').addEventListener('click',()=>{if(!checks.every(pressed)||!confirms.every(pressed))return;stopTimer('休憩を終えました。');finished=true;body.hidden=true;$('rc-complete').hidden=false;});
+  $('rc-restart').addEventListener('click',()=>{finished=false;turn=0;stopTimer('休憩なしで次に進んでも大丈夫。');checks.concat(confirms).forEach(btn=>setPressed(btn,false));$('rc-mood-k').value='0';$('rc-mood-h').value='0';mood();$('rc-agreement').value='';$('rc-save-status').textContent='保存は任意。ほかの端末には同期されません。';$('rc-complete').hidden=true;body.hidden=false;showStep(0);toggleFlow(false);});
+  showStep(0);stopTimer('休憩なしで次に進んでも大丈夫。');drawAgreements();if(!available)$('rc-save-status').textContent='このブラウザでは保存できない場合があります。';
 })();
 </script>
 
