@@ -44,6 +44,29 @@
 #memory-log li::before{content:"";position:absolute;top:.6em;left:-17px;width:9px;height:9px;border-radius:50%;background:#bfe8ff;box-shadow:0 0 10px #8fd3ff}
 #memory-log time{display:block;color:#b9d5f5;font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 #memory-log strong{display:block;color:#eef6ff;font-size:16px;font-weight:700}
+
+/* Albireo Fortune */
+#daily-fortune{box-sizing:border-box;margin:30px 0 0;padding:23px 18px;border:1px solid rgba(191,232,255,.4);border-radius:25px;background:rgba(180,220,255,.09);box-shadow:0 0 24px rgba(100,180,255,.16);color:#eef6ff;text-align:center;overflow-wrap:anywhere}
+#daily-fortune h2{margin:0 0 6px;color:#bfe8ff;font-size:22px}
+#fortune-date{font-size:13px;letter-spacing:.08em;color:#c5ddff;margin:0 0 16px;font-variant-numeric:tabular-nums}
+#fortune-draw{width:100%;font-size:16px;padding:14px 16px}
+#fortune-result[hidden]{display:none}
+#fortune-result{margin:16px 0 0;padding:20px 14px;border-radius:17px;background:rgba(7,11,24,.42);border:1px solid rgba(191,232,255,.3)}
+#fortune-orbit{display:block;position:relative;width:60px;height:60px;margin:0 auto 9px;border:1px solid rgba(191,232,255,.45);border-radius:50%;background:radial-gradient(circle,rgba(126,183,255,.18),transparent 70%)}
+#fortune-orbit::before,#fortune-orbit::after{content:"";position:absolute;display:block;border-radius:50%;box-shadow:0 0 12px 3px currentColor}
+#fortune-orbit::before{width:9px;height:9px;background:#ffda7d;color:#ffda7d;top:18px;left:22px}
+#fortune-orbit::after{width:6px;height:6px;background:#a5ddff;color:#a5ddff;top:34px;left:36px}
+#fortune-rank{font-weight:700;font-size:30px;color:#dbefff;letter-spacing:.12em;line-height:1.4;margin-bottom:8px}
+#fortune-result.rare #fortune-rank{color:#ffe29b;text-shadow:0 0 20px rgba(255,211,105,.65)}
+#fortune-message{font-size:15px;line-height:1.8;margin:0 0 17px;color:#f0f5ff}
+#fortune-result dl{margin:0;text-align:left;display:grid;gap:12px}
+#fortune-result dl div{padding-top:12px;border-top:1px solid rgba(191,232,255,.18)}
+#fortune-result dt{font-size:12px;color:#bfe8ff;margin-bottom:5px}
+#fortune-result dd{margin:0;color:#eef6ff;font-size:14px;line-height:1.65}
+#fortune-swatch{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:8px;border:1px solid rgba(255,255,255,.5);border-radius:50%}
+#fortune-extra{margin:15px 0 0;color:#ffe29b;font-size:13px;line-height:1.7}
+#fortune-disclaimer{margin:13px 0 0;color:#b8cce6;font-size:11px}
+@media(prefers-reduced-motion:no-preference){#fortune-result.reveal-fortune{animation:fortune-appear .4s ease-out}@keyframes fortune-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 
 </head>
@@ -132,6 +155,24 @@ Albireo
 <div id="reason"></div>
 
 </div>
+
+<section id="daily-fortune" aria-labelledby="fortune-title">
+    <h2 id="fortune-title">Albireo Fortune</h2>
+    <p id="fortune-date"></p>
+    <button id="fortune-draw" type="button">今日の2人の運勢を占う ✨</button>
+    <div id="fortune-result" hidden aria-live="polite">
+        <span id="fortune-orbit" aria-hidden="true"></span>
+        <div id="fortune-rank"></div>
+        <p id="fortune-message"></p>
+        <dl>
+            <div><dt>今日のラッキーカラー</dt><dd><span id="fortune-swatch" aria-hidden="true"></span><span id="fortune-color"></span></dd></div>
+            <div><dt>今日のラッキーアクション</dt><dd id="fortune-action"></dd></div>
+            <div><dt>今日の星のカード</dt><dd id="fortune-star"></dd></div>
+        </dl>
+        <p id="fortune-extra" hidden></p>
+    </div>
+    <p id="fortune-disclaimer">毎日0時（日本時間）更新・2人で楽しむおみくじ</p>
+</section>
 
 <section id="date-roulette" aria-labelledby="date-title">
     <h2 id="date-title">Date Roulette</h2>
@@ -1072,6 +1113,43 @@ Albireo
             if (++ticks >= 12) { clearInterval(timer); finish(); }
         }, 85);
     });
+})();
+</script>
+
+<script>
+// Albireo Fortune — 日付で決まる、遊びの占い（日本時間）
+(() => {
+ const ranks = [["超大吉","2人の星がぴったり並ぶ日。小さな幸せを見逃さずに。"],["大吉","いつもの会話も特別な時間になりそう。"],["中吉","お互いのペースを大切にすると、心地よい一日になりそう。"],["小吉","無理をせず、できることを一つずつ。"],["吉","何気ない優しさがうれしい日。"]];
+ const colors = [["ミッドナイトブルー","#304a83"],["アイスブルー","#a5ddff"],["シャンパンゴールド","#f7d78a"],["ラベンダー","#b9a3ed"],["ミルキーホワイト","#fff8ed"],["ローズピンク","#e9a2b8"],["ミントグリーン","#96d9c7"],["シルバー","#bfcbd9"],["ボルドー","#963d62"],["スカイブルー","#74b8e9"],["コーラル","#f6a18a"],["チャコールグレー","#737c8c"]];
+ const actions = ["お互いの今日のよかったことを一つ話す","いつもより少し長めに手を繋ぐ","好きな曲を1曲ずつ紹介する","次のデートで行きたい場所を一つ決める","温かい飲み物を用意してひと休み","相手にありがとうを一つ伝える","懐かしい写真を一枚見返す","2人で空を見上げる","お互いに無理せず、早めに休む","寝る前に好きなところを一つ伝える","短いメッセージを送り合う","一緒にできる新しいことを考える","会えない日は自分の時間も大切にする","2れっさーぱんだ！がー！","何気ない日常の写真を送り合う","次に会った時の楽しみを一つ作る"];
+ const stars = [["アルビレオ","違う色の星が並んで輝く。お互いらしさを大切に。"],["北極星","迷ったらいつもの安心できる場所へ。"],["シリウス","ささやかな喜びを言葉にする日。"],["ベガ","それぞれの時間も大切な時間。"],["月","休息も、大事な予定のひとつ。"],["流れ星","小さな願いを一つ共有してみよう。"],["プレアデス","楽しい思い出を一つ増やそう。"],["カペラ","新しい発見を楽しんで。"],["スピカ","感じたことを素直に伝えてみる。"],["アンタレス","焦らず、ゆっくり進んでいこう。"],["木星","心が弾むことを少し取り入れて。"],["土星","小さな積み重ねを大事にする。"]];
+ // おまけメッセージはここに追加できます。
+ const extras = ["今日は2人とも、よく頑張ってる。","今日も、わんわん。","2れっさーぱんだ！がー！","次のデート、楽しみだね。","星をひとつ見つけたら、今日の小さな幸せにしよう。"];
+ const date = document.getElementById('fortune-date');
+ const button = document.getElementById('fortune-draw');
+ const result = document.getElementById('fortune-result');
+ const bonus = document.getElementById('fortune-extra');
+ const text = (id,value) => {document.getElementById(id).textContent = value;};
+ const formatter = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
+ function today(){const p=Object.fromEntries(formatter.formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
+ function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return (h^(h>>>16))>>>0;}
+ let day = '';
+ function updateDay(){const now=today();if(now!==day){day=now;date.textContent=day.replaceAll('-','.');result.hidden=true;result.classList.remove('rare','reveal-fortune');button.textContent='今日の2人の運勢を占う ✨';}return day;}
+ function pick(list,key){return list[hash('albireo-fortune-v1|'+day+'|'+key)%list.length];}
+ button.addEventListener('click',()=>{
+   updateDay();
+   const roll=hash('albireo-fortune-v1|'+day+'|rank')%100;
+   const rank=ranks[roll<3?0:roll<30?1:roll<65?2:roll<85?3:4];
+   const color=pick(colors,'color');const star=pick(stars,'star');
+   text('fortune-rank',rank[0]);text('fortune-message',rank[1]);text('fortune-color',color[0]);
+   document.getElementById('fortune-swatch').style.backgroundColor=color[1];
+   text('fortune-action',pick(actions,'action'));text('fortune-star',star.join(' — '));
+   const special=roll<3||hash('albireo-fortune-v1|'+day+'|bonus')%100<15;
+   bonus.textContent=special?'✦ '+pick(extras,'extra'):'';bonus.hidden=!special;
+   result.classList.toggle('rare',roll<3);result.hidden=false;result.classList.add('reveal-fortune');
+   button.textContent='今日の占い結果を見る ✨';
+ });
+ updateDay();setInterval(updateDay,10000);window.addEventListener('focus',updateDay);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDay()});
 })();
 </script>
 
