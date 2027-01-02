@@ -105,6 +105,11 @@
 #rc-stars span{display:block;position:absolute;left:50%;top:33px;width:18px;height:18px;border-radius:50%;background:currentColor;box-shadow:0 0 20px 7px currentColor;transform:translateX(-21px);color:#ffda7d}
 #rc-stars span+span{width:14px;height:14px;top:42px;transform:translateX(11px);color:#8fd3ff}
 @media(prefers-reduced-motion:no-preference){#rc-complete:not([hidden]) #rc-stars span{animation:rc-meet-gold 1.8s ease-out both}#rc-complete:not([hidden]) #rc-stars span+span{animation:rc-meet-blue 1.8s ease-out both}@keyframes rc-meet-gold{from{transform:translateX(-80px);opacity:.4}to{transform:translateX(-21px);opacity:1}}@keyframes rc-meet-blue{from{transform:translateX(65px);opacity:.4}to{transform:translateX(11px);opacity:1}}}
+
+/* Free Space */
+#free-space{box-sizing:border-box;margin:0 0 30px;padding:22px 18px;border:1px solid rgba(191,232,255,.4);border-radius:25px;background:rgba(180,220,255,.09);box-shadow:0 0 24px rgba(100,180,255,.16);color:#eef6ff;text-align:left;overflow-wrap:anywhere}
+#free-space [hidden]{display:none!important}#free-space h2{margin:0 0 8px;color:#bfe8ff;font-size:22px;text-align:center}#free-space h3{color:#bfe8ff;font-size:17px;margin:0 0 12px}#free-space p{line-height:1.7;font-size:14px}#free-space label{display:block;font-size:13px;color:#bfe8ff;margin:12px 0 6px}#free-space input:not([type=file]),#free-space select,#free-space textarea{box-sizing:border-box;width:100%;min-width:0;padding:12px;border:1px solid rgba(191,232,255,.36);border-radius:12px;background:#172744;color:#eef6ff;font:inherit;font-size:16px;color-scheme:dark}#free-space textarea{min-height:130px;resize:vertical;line-height:1.75}#free-space button{box-sizing:border-box;width:100%;font:inherit;font-size:14px;font-weight:700;padding:12px 14px;min-height:44px;margin:0;white-space:normal}#free-space button:disabled{opacity:.5;cursor:not-allowed;transform:none}#free-space .fs-alt{background:#172744;color:#d7e9ff;border:1px solid rgba(191,232,255,.37);box-shadow:none}#free-space .fs-panel{margin-top:15px;padding:16px 13px;border:1px solid rgba(191,232,255,.25);border-radius:16px;background:rgba(7,11,24,.42)}#free-space .fs-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}#free-space .fs-row>*{flex:1 1 105px;min-width:0}#free-space .fs-note{font-size:12px;color:#c5ddff;margin:8px 0}#fs-status,#fs-auth-status{min-height:1.3em;font-size:13px;color:#ffdca0;line-height:1.6}#fs-author{font-size:14px;font-weight:bold;color:#bfe8ff}#fs-photos{font:inherit;max-width:100%;font-size:13px;color:#c5ddff}#fs-photos::file-selector-button{font:inherit;color:#e7f5ff;background:#263f65;border:1px solid #7195c5;padding:10px;border-radius:10px;margin-right:8px}#fs-preview,.fs-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}#fs-preview figure{margin:0;min-width:0;position:relative}#fs-preview img,.fs-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid rgba(191,232,255,.22);box-sizing:border-box;display:block}#fs-preview button{font-size:12px;min-height:36px;padding:6px}#fs-list{display:grid;gap:14px;margin-top:16px}#fs-list article{background:rgba(7,11,24,.45);border:1px solid rgba(191,232,255,.24);padding:16px 12px;border-radius:15px;min-width:0}#fs-list header{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#c5ddff;font-size:13px;margin:0 0 12px}#fs-list header strong{color:#bfe8ff}#fs-list .fs-text{white-space:pre-wrap;color:#f1f6ff;font-size:16px;line-height:1.8;margin:6px 0;word-break:break-word}#fs-list .fs-actions{display:flex;gap:7px;margin-top:12px}#fs-list .fs-actions button{width:auto;flex:1;font-size:12px;padding:7px 9px;min-height:38px}#fs-list [data-author=kasumi]{border-left:3px solid #ffd88f}#fs-list [data-author=honoka]{border-left:3px solid #83c9ff}#fs-photo-viewer{max-width:100%;max-height:90vh;background:#101a30;border:1px solid #8cbade;border-radius:16px;color:white;padding:14px}#fs-photo-viewer::backdrop{background:rgba(0,0,0,.75)}#fs-photo-viewer img{display:block;max-width:100%;max-height:74vh;object-fit:contain;margin:0 auto 10px}#free-space .fs-gallery button{padding:0;background:transparent;box-shadow:none;min-width:0;border:none;border-radius:10px}#free-space .fs-gallery button:hover{transform:none}#fs-more{margin-top:12px!important}
+
 </style>
 
 </head>
@@ -180,6 +185,39 @@ Albireo
 2026.12.31</div>
     </details>
 </section>
+
+<section id="free-space" aria-labelledby="fs-title">
+  <h2 id="fs-title">フリースペース</h2>
+  <button id="fs-open" type="button" aria-expanded="false" aria-controls="fs-content">フリースペースを開く</button>
+  <div id="fs-content" hidden>
+    <div id="fs-login-panel" class="fs-panel">
+      <h3>2人専用のログイン</h3>
+      <form id="fs-login-form">
+        <label for="fs-id">ID</label><select id="fs-id" autocomplete="username"><option value="kasumi">kasumi（かすみ）</option><option value="honoka">honoka（ほのか）</option></select>
+        <div id="fs-invite-wrap" hidden><label for="fs-invite">招待コード</label><input id="fs-invite" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="自分の招待コード"><p class="fs-note">初回のみ。自分のパスワードを設定してね。</p></div>
+        <label for="fs-password">パスワード</label><input id="fs-password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="12文字以上">
+        <div class="fs-row"><button id="fs-login-button" type="submit">ログイン</button><button id="fs-register-toggle" class="fs-alt" type="button">初回登録</button></div>
+      </form>
+      <p id="fs-auth-status" role="status"></p><p class="fs-note">共有端末では、使い終わったらログアウトしてね。</p>
+    </div>
+    <div id="fs-private" hidden>
+      <div class="fs-row"><span id="fs-author"></span><button id="fs-logout" class="fs-alt" type="button">ログアウト</button></div>
+      <form id="fs-post-form" class="fs-panel">
+        <h3 id="fs-compose-title">自由に書き込む</h3>
+        <label for="fs-date">日付</label><input id="fs-date" type="date" required>
+        <label for="fs-body">文章（任意）</label><textarea id="fs-body" maxlength="20000" placeholder="何でも、好きなことを書いてね。"></textarea>
+        <label for="fs-photos">写真（任意・最大8枚）</label><input id="fs-photos" type="file" accept="image/*" multiple>
+        <div id="fs-preview"></div><p class="fs-note">写真だけでも投稿できます。写真は保存時に圧縮されます。</p>
+        <div class="fs-row"><button id="fs-publish" type="submit">投稿する</button><button id="fs-cancel-edit" class="fs-alt" type="button" hidden>編集をやめる</button></div>
+      </form>
+      <p id="fs-status" role="status"></p>
+      <div class="fs-row"><select id="fs-filter" aria-label="投稿の表示範囲"><option value="all">すべての投稿</option><option value="day">選択した日の投稿</option></select><button id="fs-refresh" class="fs-alt" type="button">更新</button></div>
+      <div id="fs-list" aria-live="polite"></div><button id="fs-more" class="fs-alt" type="button" hidden>もっと見る</button>
+      <dialog id="fs-photo-viewer"><img id="fs-full-photo" alt="投稿の写真"><button id="fs-close-photo" class="fs-alt" type="button">閉じる</button></dialog>
+    </div>
+  </div>
+</section>
+
 
 <button onclick="showReason(); document.getElementById('reasonCard').hidden = false;">
     ほのかちゃんの好きなところ
@@ -1302,6 +1340,38 @@ try {
 } catch {}
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById('fs-'+id), url='https://jecdsopurskozyltpufj.supabase.co', key='sb_publishable_HonAjp6TpHnk4EDZlGwZbg_mds1tl8o';
+let db, me, register=false, editing=null, old=[], pending=[], cache=new Map(), generation=0, offset=0, busy=false, opened=false;
+const say=(s)=>{$('status').textContent=s}, authSay=s=>{$('auth-status').textContent=s};
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};
+const btn=(txt,fn)=>{const x=el('button',txt,'fs-alt');x.type='button';x.addEventListener('click',fn);return x};
+$('date').value=today();
+$('open').onclick=async()=>{const open=$('content').hidden;$('content').hidden=!open;$('open').setAttribute('aria-expanded',String(open));$('open').textContent=open?'フリースペースを閉じる':'フリースペースを開く';if(!open||opened)return;opened=true;try{if(!window.supabase)throw Error();db=window.supabase.createClient(url,key,{auth:{storageKey:'albireo-free-space-auth-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')resetPrivate()});const {data}=await db.auth.getSession();if(data.session)await enter();}catch(e){authSay('接続できません。ページを開き直してね。');opened=false;}};
+function switchRegister(value){register=value;$('invite-wrap').hidden=!value;$('invite').required=value;$('password').autocomplete=value?'new-password':'current-password';$('login-button').textContent=value?'登録してログイン':'ログイン';$('register-toggle').textContent=value?'ログインに戻る':'初回登録';authSay('');}
+$('register-toggle').onclick=()=>switchRegister(!register);
+$('login-form').onsubmit=async e=>{e.preventDefault();if(!db)return authSay('接続できません。ページを開き直してね。');$('login-button').disabled=true;authSay('接続中…');try{const r=await fetch(url+'/functions/v1/free-space-auth',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({action:register?'register':'login',id:$('id').value,password:$('password').value,code:$('invite').value.trim()})});const data=await r.json();if(!r.ok||!data.access_token)throw Error(register?'登録できません。招待コードやパスワードを確認してね。':'ログインできません。IDとパスワードを確認してね。');const {error}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(error)throw error;await enter();switchRegister(false);authSay('');}catch(e){authSay(e.message||'接続できませんでした。');}finally{$('password').value='';$('invite').value='';$('login-button').disabled=false;}};
+async function enter(){const {data,error}=await db.auth.getUser();if(error||!data.user)throw Error('ログインを確認できませんでした。');const m=await db.from('free_space_members').select('display_name').eq('user_id',data.user.id).single();if(m.error||!m.data){await db.auth.signOut({scope:'local'});throw Error('2人専用のスペースです。');}me={id:data.user.id,name:m.data.display_name};$('author').textContent=me.name+' としてログイン中';$('login-panel').hidden=true;$('private').hidden=false;await load(true);}
+function clearCache(){if($('photo-viewer').open)$('photo-viewer').close();$('full-photo').removeAttribute('src');for(const v of cache.values())URL.revokeObjectURL(v);cache.clear();}
+function resetForm(){for(const p of pending)URL.revokeObjectURL(p.url);pending=[];old=[];editing=null;$('body').value='';$('photos').value='';$('compose-title').textContent='自由に書き込む';$('publish').textContent='投稿する';$('cancel-edit').hidden=true;preview();}
+function resetPrivate(){me=null;generation++;clearCache();resetForm();$('list').replaceChildren();$('private').hidden=true;$('login-panel').hidden=false;authSay('');say('');}
+$('logout').onclick=async()=>{if(busy)return;resetPrivate();const {error}=await db.auth.signOut({scope:'local'});if(error)authSay('ログアウトの確認ができません。共有端末ではブラウザのサイトデータも削除してね。');};
+function preview(){const wrap=$('preview');wrap.replaceChildren();old.forEach((p,i)=>{const t=el('div',null,'fs-thumb');if(cache.has(p)){const img=el('img');img.src=cache.get(p);img.alt='保存済みの写真';t.append(img);}else t.append(el('span','保存済みの写真 '+(i+1)));t.append(btn('削除',()=>{if(!busy){old.splice(i,1);preview();}}));wrap.append(t);});pending.forEach((p,i)=>{const t=el('div',null,'fs-thumb'),img=el('img');img.src=p.url;img.alt='追加する写真';t.append(img,btn('削除',()=>{if(!busy){URL.revokeObjectURL(p.url);pending.splice(i,1);preview();}}));wrap.append(t);});}
+$('photos').onchange=()=>{for(const f of $('photos').files){if(pending.length+old.length>=8){say('写真は最大8枚までです。');break;}if(!f.type.startsWith('image/'))continue;pending.push({file:f,url:URL.createObjectURL(f)});}$('photos').value='';preview();};
+async function compress(p){const image=new Image();image.src=p.url;try{await image.decode();}catch{throw Error('写真を読み込めません。JPEGなどの画像で試してね。');}const scale=Math.min(1,1600/Math.max(image.naturalWidth,image.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(image.naturalWidth*scale));c.height=Math.max(1,Math.round(image.naturalHeight*scale));const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.8));if(!blob||blob.size>3000000)throw Error('写真を圧縮できません。別の画像で試してね。');return blob;}
+const bucket=()=>db.storage.from('free-space-photos');
+async function loadPhoto(path,img,epoch){try{let src=cache.get(path);if(!src){const {data,error}=await bucket().download(path);if(error)throw error;if(epoch!==generation||!me)return;src=cache.get(path);if(!src){src=URL.createObjectURL(data);cache.set(path,src);}}if(epoch!==generation||!me)return;img.src=src;img.onclick=()=>{if(!me)return;$('full-photo').src=src;$('photo-viewer').showModal();};}catch{if(epoch===generation)img.alt='写真を読み込めません';}}
+$('close-photo').onclick=()=>$('photo-viewer').close();
+function renderPost(p,epoch){const card=el('article',null,'fs-post');card.append(el('h3',p.post_date+'  ·  '+(p.author_id===me.id?me.name:(me.name==='かすみ'?'ほのか':'かすみ'))));if(p.body)card.append(el('p',p.body,'fs-post-body'));const photos=el('div',null,'fs-images');for(const path of p.photo_paths||[]){const img=el('img');img.alt='投稿の写真';img.loading='lazy';photos.append(img);loadPhoto(path,img,epoch);}if(photos.childNodes.length)card.append(photos);if(p.author_id===me.id){const actions=el('div',null,'fs-row');actions.append(btn('編集',()=>{if(busy)return;resetForm();editing=p;old=[...(p.photo_paths||[])];$('date').value=p.post_date;$('body').value=p.body||'';$('compose-title').textContent='投稿を編集';$('publish').textContent='保存する';$('cancel-edit').hidden=false;preview();$('post-form').scrollIntoView({block:'center',behavior:'smooth'});}),btn('削除',async()=>{if(busy||!confirm('この投稿を削除しますか？'))return;busy=true;$('publish').disabled=true;try{const {error}=await db.from('free_space_posts').delete().eq('id',p.id);if(error)throw error;if(p.photo_paths.length)await bucket().remove(p.photo_paths);if(editing?.id===p.id)resetForm();await load(true);say('削除しました。');}catch{say('削除できませんでした。');}finally{busy=false;$('publish').disabled=false;}}));card.append(actions);}$('list').append(card);}
+async function load(reset){if(!me)return;if(reset){generation++;offset=0;clearCache();$('list').replaceChildren();}const epoch=generation;$('more').disabled=true;$('refresh').disabled=true;try{let q=db.from('free_space_posts').select('id,author_id,post_date,body,photo_paths,created_at').order('post_date',{ascending:false}).order('created_at',{ascending:false}).order('id',{ascending:false});if($('filter').value==='day')q=q.eq('post_date',$('date').value);const {data,error}=await q.range(offset,offset+9);if(epoch!==generation||!me)return;if(error)throw error;if(reset&&!data.length)$('list').append(el('p','まだ投稿はありません。','fs-note'));data.forEach(p=>renderPost(p,epoch));offset+=data.length;$('more').hidden=data.length<10;}catch{if(epoch===generation)say('投稿を読み込めませんでした。更新してね。');}finally{if(epoch===generation){$('more').disabled=false;$('refresh').disabled=false;}}}
+$('refresh').onclick=()=>load(true);$('more').onclick=()=>load(false);$('filter').onchange=()=>load(true);$('date').onchange=()=>{if($('filter').value==='day')load(true);};$('cancel-edit').onclick=()=>{if(!busy){resetForm();say('');}};
+$('post-form').onsubmit=async e=>{e.preventDefault();if(!me||busy)return;const body=$('body').value,date=$('date').value;if(!body.trim()&&!old.length&&!pending.length)return say('文章か写真を追加してね。');busy=true;$('publish').disabled=true;$('photos').disabled=true;$('logout').disabled=true;const uploaded=[];let attempted=false;try{say('保存中…');for(const p of pending){const blob=await compress(p),path=me.id+'/'+crypto.randomUUID()+'.jpg';const {error}=await bucket().upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;uploaded.push(path);}const paths=old.concat(uploaded),record={post_date:date,body,photo_paths:paths};attempted=true;const result=editing?await db.from('free_space_posts').update({...record,updated_at:new Date().toISOString()}).eq('id',editing.id).select('id').single():await db.from('free_space_posts').insert({...record,author_id:me.id}).select('id').single();if(result.error)throw result.error;const removed=editing?(editing.photo_paths||[]).filter(p=>!paths.includes(p)):[];if(removed.length)await bucket().remove(removed);resetForm();await load(true);say('保存したよ。');}catch(err){if(!attempted&&uploaded.length)await bucket().remove(uploaded);say(err instanceof Error?err.message:'保存できませんでした。入力は残っています。');}finally{busy=false;$('publish').disabled=false;$('photos').disabled=false;$('logout').disabled=false;}};
+})();
+</script>
 <script src="script.js"></script>
 
 </body>
