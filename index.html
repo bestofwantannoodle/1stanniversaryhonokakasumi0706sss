@@ -433,6 +433,8 @@ Albireo
 <li><label><input type="checkbox"><span>大阪名古屋旅行</span></label></li>
 
 
+<li><label><input type="checkbox"><span>2人でワインをあける</span></label></li>
+
 <li>
 <label>
 <input type="checkbox">
@@ -1284,6 +1286,20 @@ Albireo
   $('rc-restart').addEventListener('click',()=>{finished=false;turn=0;stopTimer('休憩なしで次に進んでも大丈夫。');checks.concat(confirms).forEach(btn=>setPressed(btn,false));$('rc-mood-k').value='0';$('rc-mood-h').value='0';mood();$('rc-agreement').value='';$('rc-save-status').textContent='保存は任意。ほかの端末には同期されません。';$('rc-complete').hidden=true;body.hidden=false;showStep(0);toggleFlow(false);});
   showStep(0);stopTimer('休憩なしで次に進んでも大丈夫。');drawAgreements();if(!available)$('rc-save-status').textContent='このブラウザでは保存できない場合があります。';
 })();
+</script>
+
+<script>
+// Preserve saved checkmarks when adding the wine item before the final goal.
+try {
+  if (!localStorage.getItem('albireo-wine-list-v1')) {
+    for (const prefix of ['check','future-check-']) {
+      const value = localStorage.getItem(prefix + 60);
+      if (value !== null) localStorage.setItem(prefix + 61, value);
+      localStorage.removeItem(prefix + 60);
+    }
+    localStorage.setItem('albireo-wine-list-v1','1');
+  }
+} catch {}
 </script>
 
 <script src="script.js"></script>
